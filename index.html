@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baba Yahaya Mohammed — Health Information Systems & Data</title>
+  <meta name="description" content="Baba Yahaya Mohammed builds health information systems, DHIS2 apps, spatial epidemiology tools and full-stack software from Accra, Ghana.">
+  <meta property="og:title" content="Baba Yahaya Mohammed — Health Information Systems & Data">
+  <meta property="og:description" content="DHIS2 apps, spatial epidemiology pipelines and full-stack products, built in Accra.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/153008396?v=4">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M3 17h7l2-6 4 12 3-9 2 3h8' fill='none' stroke='%2322d3a6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h7l2-6 4 12 3-9 2 3h8"/></svg>
+      <span>BYM</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#live">Live repos</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="ecg" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="dot live"></span> Accra, Ghana · Open to work</p>
+          <h1>I build the data systems<br><span class="grad">health decisions run on.</span></h1>
+          <p class="lede">
+            I'm <strong>Baba Yahaya Mohammed</strong>, a <span id="role" class="role">health information systems engineer</span><span class="caret" aria-hidden="true"></span>
+            at Bigvalues IT Systems. I build DHIS2 apps for the Ghana Health Service, spatial epidemiology pipelines in R, and full-stack products that take payments over Mobile Money.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#work">See the work</a>
+            <a class="btn ghost" href="https://github.com/bymwanzam" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Patient-monitor style live stats -->
+        <aside class="monitor reveal" aria-label="Live GitHub statistics">
+          <div class="monitor-head">
+            <img id="avatar" src="https://avatars.githubusercontent.com/u/153008396?v=4" alt="Baba Yahaya Mohammed" width="44" height="44">
+            <div>
+              <div class="mono small muted">PATIENT: github.com/bymwanzam</div>
+              <div class="mono small"><span class="dot live"></span> <span id="syncState">syncing…</span></div>
+            </div>
+          </div>
+          <div class="vitals">
+            <div class="vital v1"><span class="label">REPOS</span><span class="value" id="vRepos">34</span><span class="unit">public</span></div>
+            <div class="vital v2"><span class="label">BUILT</span><span class="value" id="vOwn">7</span><span class="unit">original apps</span></div>
+            <div class="vital v3"><span class="label">LANG</span><span class="value" id="vLangs">9</span><span class="unit">languages</span></div>
+            <div class="vital v4"><span class="label">LAST PUSH</span><span class="value" id="vPush">—</span><span class="unit" id="vPushUnit">days ago</span></div>
+          </div>
+          <svg class="pulse" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 22 H70 l6 -10 6 20 8 -28 8 34 6 -16 H160 l6 -10 6 20 8 -28 8 34 6 -16 H300"/>
+          </svg>
+        </aside>
+      </div>
+    </section>
+
+    <!-- IMPACT STRIP -->
+    <section class="strip reveal" aria-label="Highlights">
+      <div><b>DHIS2</b><span>apps & plugins for national HMIS</span></div>
+      <div><b>5</b><span>spatial epidemiology modules served from R</span></div>
+      <div><b>Levels 1–4</b><span>drill-down maps, region to sub-district</span></div>
+      <div><b>MoMo</b><span>MTN, Telecel & AirtelTigo payments</span></div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">01 · Selected work</p>
+        <h2>Health systems first. Products that ship, too.</h2>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="health" role="tab" aria-selected="false"><span class="sw health"></span>Health</button>
+          <button class="chip" data-filter="it" role="tab" aria-selected="false"><span class="sw it"></span>IT &amp; products</button>
+        </div>
+      </div>
+      <div class="grid" id="projects"></div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section id="ecosystem" class="section alt">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 · The ecosystem I work in</p>
+        <h2>From data entry to decision table.</h2>
+        <p class="muted max">My tools sit along the full path health data travels. Each stage below names the repos I've built for it, plus the HISP Ghana and DHIS2 community projects I've forked to work with.</p>
+      </div>
+      <ol class="pipeline reveal" id="pipeline"></ol>
+    </section>
+
+    <!-- LIVE -->
+    <section id="live" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 · Live from GitHub</p>
+        <h2>What I'm working on right now</h2>
+        <p class="muted max">Pulled from the GitHub API each time this page loads, so it stays current without me editing anything.</p>
+        <div class="toolbar">
+          <input id="repoSearch" type="search" placeholder="Search repositories…" aria-label="Search repositories">
+          <select id="repoLang" aria-label="Filter by language"><option value="">All languages</option></select>
+          <label class="toggle"><input type="checkbox" id="showForks"> Include forks</label>
+        </div>
+      </div>
+      <div class="lang-bar reveal" id="langBar" aria-label="Language mix across my original repositories"></div>
+      <div class="lang-legend" id="langLegend"></div>
+      <div class="repo-list" id="repos" aria-live="polite"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section alt">
+      <div class="section-head reveal">
+        <p class="eyebrow">04 · Toolkit</p>
+        <h2>Where IT and public health overlap</h2>
+      </div>
+      <div class="skills reveal">
+        <div class="skill-card">
+          <h3><span class="sw health"></span>Health informatics</h3>
+          <ul><li>DHIS2 App Platform & Web API</li><li>Dashboard plugins & datastore</li><li>WHO data quality review (DQR)</li><li>HMIS reporting & scorecards</li><li>ODK · KoboToolbox</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="sw health"></span>Epidemiology & data science</h3>
+          <ul><li>R spatial analysis & disease mapping</li><li>Forecasting & hotspot detection</li><li>Python · Jupyter · papermill</li><li>SQL · Power BI · Excel</li><li>Machine learning</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="sw it"></span>Full-stack engineering</h3>
+          <ul><li>React · TypeScript · Vite · Tailwind</li><li>Node · Django · DRF · Channels</li><li>PHP · MySQL · PostgreSQL</li><li>Capacitor (Android / iOS)</li><li>LLM integration (Claude, OpenAI, Gemini)</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="sw it"></span>Infrastructure & security</h3>
+          <ul><li>Docker & Docker Compose</li><li>Ubuntu, nginx & TLS</li><li>Server-side token proxies</li><li>Role-based access & authorities</li><li>Paystack & Mobile Money APIs</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact reveal">
+      <p class="eyebrow">05 · Contact</p>
+      <h2>Have health data that needs a system?</h2>
+      <p class="muted max">I'm open to roles and projects in health information systems, DHIS2 implementation, data engineering and full-stack development.</p>
+      <div class="cta center" id="contactLinks">
+        <a class="btn primary" href="https://github.com/bymwanzam" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://x.com/Mohammedbabagh" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year"></span> Baba Yahaya Mohammed</span>
+    <span class="mono small muted" id="footSync"></span>
+  </footer>
+
+  <!-- Case study dialog -->
+  <dialog id="caseDialog" aria-labelledby="caseTitle">
+    <button class="icon-btn close" id="caseClose" aria-label="Close">✕</button>
+    <div id="caseBody"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
