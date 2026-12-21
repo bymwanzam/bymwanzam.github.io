@@ -6,7 +6,9 @@ const CONFIG = {
   email: '',       // e.g. 'you@example.com', adds an Email button to Contact when set
   linkedin: '',    // e.g. 'https://www.linkedin.com/in/your-handle', adds a LinkedIn button when set
   // Never shown in the live feed, even with "Include forks" ticked.
-  exclude: ['hackingtool', 'Ravana', 'ALHacking', 'SniperPhish', 'copilot', 'bymwanzam'],
+  exclude: ['hackingtool', 'Ravana', 'ALHacking', 'SniperPhish', 'copilot', 'bymwanzam', 'bymwanzam.github.io'],
+  // Case studies whose repository is no longer public: shown without a repository link.
+  private: ['dhis2-analysis-docker'],
   cacheMinutes: 15,
 };
 
@@ -30,6 +32,70 @@ const PROJECTS = [
       'A <b>scoring reconciliation test suite</b>, and a test that fails if the datastore namespace in config drifts from the one the code uses.',
       'Shortcuts in the <b>DHIS2 command palette</b> (2.42+) that jump straight to Peer Review or Reports.',
       'Every page shows the <b>build number</b>, because "which build produced this figure?" is the first question asked when a score is disputed.',
+    ],
+  },
+  {
+    id: 'sormas-connector', domain: 'health', featured: true,
+    tag: 'DHIS2 app · SORMAS integration',
+    title: 'SORMAS Connector',
+    blurb: 'A DHIS2 app and connector service that turns SORMAS case records into weekly or monthly totals and sends them to DHIS2 / DHIMS2 as aggregate data. No names or case details ever reach the browser or DHIS2.',
+    metrics: [['5', 'count types per disease'], ['Dry run', 'before every send'], ['0', 'case details leave the server']],
+    stack: ['React', 'DHIS2 App Platform', 'JavaScript', 'Python', 'nginx', 'SORMAS REST API'],
+    problem: 'Ghana records notifiable disease cases in SORMAS, but programme managers read their numbers in DHIMS2. Moving totals across by hand is slow, easy to get wrong, and the case lists hold personal details that must not be copied around.',
+    built: [
+      '<b>Place mapping</b> that links SORMAS regions and districts to DHIS2 org units, suggests matches by name, and writes DHIS2 IDs back into SORMAS only after showing exactly what will change.',
+      '<b>Disease mapping rules</b>: SORMAS disease + what to count (all, suspected, probable, confirmed or deaths) → DHIS2 data element and category option, with <b>suggested rules</b> and checks for gaps and clashes.',
+      'Each send is <b>validated by DHIS2 as a dry run</b> first, shown next to the current DHIS2 value, and only new or changed values are posted.',
+      'A <b>connector service behind nginx</b> that lets in only DHIS2 users allowed to open the app, holds the SORMAS service account, counts cases and discards them, so personal data never leaves the server.',
+      'Counting rules match SORMAS’s own: onset week, deaths with their case, responsible district, and weeks matched by dates because the two systems number some years differently.',
+    ],
+  },
+  {
+    id: 'Dataset_Builder', domain: 'health',
+    tag: 'DHIS2 app · Form design',
+    title: 'Dataset Builder',
+    blurb: 'Build DHIS2 data sets and their data entry forms the way you would lay them out in Excel: drag data elements onto a sheet, merge cells, colour headings, then save straight to DHIS2.',
+    metrics: [['Excel-style', 'sheet editor'], ['Live', 'indicator validation'], ['0', 'lock-in: plain HTML forms']],
+    stack: ['TypeScript', 'React', 'DHIS2 App Platform', 'DHIS2 Web API'],
+    problem: 'Custom data entry forms in DHIS2 are hand-written HTML. Health programmes design their paper forms in Excel, so turning one into the other took a developer and a lot of trial and error.',
+    built: [
+      'A <b>spreadsheet editor</b> with merges, borders, fills, format painter, undo/redo and <b>paste from Excel</b> that keeps merged cells and colours.',
+      'Dragging a data element <b>unfolds its category options</b> into nested, merged headings with optional totals; typing <b>=</b> looks up a data element or indicator.',
+      'An <b>indicator builder</b> where DHIS2 checks each numerator and denominator as you type and reads it back in words.',
+      'Forms are saved as <b>one HTML table with inline styles</b>, so they work without the app installed, and existing custom forms are read back into the sheet.',
+      'Checks for fields that appear twice, are missing or no longer exist, and <b>unsaved work is kept</b> in the browser.',
+    ],
+  },
+  {
+    id: 'AFP-Notification---Django', domain: 'health',
+    tag: 'Disease surveillance · GHS',
+    title: 'AFP Watch Out & Weekly IDSR',
+    blurb: 'A Ghana Health Service surveillance app for AFP 60-day follow-up, weekly IDSR reporting and the meningitis line list, with SMS reminders to district officers and a weekly epidemiological bulletin.',
+    metrics: [['60-day', 'AFP follow-up clock'], ['3', 'surveillance modules'], ['SMS', 'reminders to districts']],
+    stack: ['Django', 'Python', 'JavaScript', 'SORMAS REST API', 'Fish Africa SMS', 'Excel'],
+    problem: 'Every AFP case needs a follow-up exam 60 days after onset, and missed follow-ups weaken polio surveillance. Regions tracked the clock, the weekly IDSR figures and meningitis cases in separate workbooks.',
+    built: [
+      '<b>AFP alerts</b> for cases past due, due soon or missing a follow-up report, with district and region case reports as PNG, PDF and Excel.',
+      '<b>Weekly IDSR</b> entry by district and epi week, upload of the official weekly form, and the <b>Weekly Epidemiological Bulletin</b>.',
+      'A <b>meningitis line list</b> with sub-district populations and the WHO alert and epidemic thresholds.',
+      'A daily <b>SORMAS sync</b> and <b>SMS reminders</b> to district officers through Fish Africa.',
+      '<b>Region-scoped accounts</b>, 12-hour sessions and lockout after repeated wrong passwords. There is also a <a href="https://github.com/bymwanzam/AFP-Notification---Laravel" target="_blank" rel="noopener">Laravel 13 version</a> with DHIMS2 data fetch.',
+    ],
+  },
+  {
+    id: 'RHD-e-Registry', domain: 'health',
+    tag: 'GovTech · Regional Health Directorate',
+    title: 'RHD e-Registry',
+    blurb: 'Links a Regional Health Directorate with its district directorates and hospitals to send, route, minute and track official letters, with a locked audit trail and SMS alerts. Live in production.',
+    metrics: [['6', 'letter statuses'], ['Locked', 'audit trail'], ['34', 'automated tests']],
+    stack: ['Django 6.1', 'Python', 'MySQL / MariaDB', 'JavaScript', 'Fish Africa SMS', 'cPanel'],
+    problem: 'Letters between the region and its districts moved on paper. Nobody could say quickly where a letter was sitting, who had minuted it, or which officers were holding things up.',
+    built: [
+      'Every letter has <b>one current desk</b>; only that officer can act, and the system suggests the next desk on the standard route.',
+      'Automatic <b>reference numbers</b> and scanned attachments, with Drafted → Dispatched → Received → Minuted → Actioned → Closed.',
+      'An <b>audit trail that cannot be edited or deleted</b>, enforced by the model and by database triggers.',
+      '<b>SMS alerts</b> and a weekday reminder for overdue letters, plus dashboards showing where letters sit and who is overdue.',
+      'A <b>web set-up page</b> for cPanel hosting that never falls back to a local SQLite file in production.',
     ],
   },
   {
@@ -110,6 +176,54 @@ const PROJECTS = [
     ],
   },
   {
+    id: 'wanzam-store', domain: 'it', featured: true,
+    tag: 'E-commerce · Multivendor',
+    title: 'Wanzam Marketplace',
+    blurb: 'A multivendor marketplace: customers buy from many independent stores in one cart, vendors run their store and payouts from a dashboard, and admins approve stores and oversee orders. Pay on delivery or by MoMo and card through Paystack.',
+    metrics: [['3', 'sides: shopper, vendor, admin'], ['Paystack', 'MoMo + cards'], ['Verified', 'before marked paid']],
+    stack: ['Django', 'Python', 'Paystack', 'JavaScript', 'HTML / CSS'],
+    problem: 'Small Ghanaian sellers want an online shop without building one, and buyers want one checkout across sellers, paid the way they already pay: Mobile Money or cash on delivery.',
+    built: [
+      'Customer store with search, filters, reviews, wishlist, coupons, <b>delivery fees by region</b> and per-item order tracking.',
+      'Vendor dashboard with earnings after commission, <b>product variants with their own stock</b>, low-stock alerts and a <b>payouts statement</b>.',
+      '<b>Stock is locked</b> while an order is placed, so the last unit cannot be sold twice; prices always come from the database.',
+      'An order is marked paid <b>only after Paystack’s verify endpoint confirms it</b>, never on the return link alone.',
+      'Order emails to customers, each vendor (their items only) and the team, sent once even if a payment is confirmed twice.',
+    ],
+  },
+  {
+    id: 'Pharm', domain: 'it',
+    tag: 'Pharmacy · Next.js',
+    title: 'Pharmacy Management System',
+    blurb: 'Retail counter and wholesale desk drawing on one shared stock, with batch and expiry tracking, FEFO dispensing, credit terms, procurement and a full audit trail.',
+    metrics: [['7', 'staff roles'], ['FEFO', 'batch dispensing'], ['2', 'sales channels, one stock']],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    problem: 'A pharmacy that sells over the counter and supplies other businesses needs both sides to see the same stock, sell the earliest-expiring batch first, and account for controlled substances.',
+    built: [
+      'A <b>retail POS</b> with barcode search, FEFO batch selection with reason-coded override, cash, card and mobile money.',
+      '<b>Wholesale</b> clients with credit limits, order approval, picking, dispatch and invoicing on terms with part payments.',
+      '<b>Stock only moves through a ledger</b>: one function writes quantities, always with a matching movement record in the same transaction.',
+      '<b>Permissions enforced server-side</b> in every action; hiding a button is never the control.',
+      'Reports for sales by channel, fast and slow movers, receivables aging, margin by actual batch cost and a <b>controlled-substances register</b>.',
+    ],
+  },
+  {
+    id: 'DressMaker', domain: 'it',
+    tag: 'Fashion tech · Pattern drafting',
+    title: 'Ayinke Fashion Pattern Studio',
+    blurb: 'Drafts sewing patterns from a client’s own measurements: dresses, skirts, kaba-style tops and men’s shirts, with darts, notches and seam allowance, plus a T-shirt designer and an AI “from a photo” mode.',
+    metrics: [['4', 'garment types'], ['A4 / Letter', 'tiled PDF export'], ['Claude', 'reads a garment photo']],
+    stack: ['JavaScript', 'Node.js', 'SVG', 'jsPDF', 'Claude API'],
+    problem: 'Tailors draft patterns by hand for every client. Standard pattern software ignores local styles and fabrics such as Ankara wax print, which does not stretch and needs different finishing.',
+    built: [
+      'A <b>drafting engine</b> of pure functions following Aldrich’s <i>Metric Pattern Cutting</i>, tested against what a pattern cutter checks: ease, matching seams and sleeve-crown ease.',
+      'Exports as <b>full-size SVG, one full-size PDF, or PDFs tiled</b> for A4 or Letter.',
+      'A <b>T-shirt designer</b> that redraws the technical sketch and flat pattern as you change silhouette, neckline, sleeve and fabric.',
+      '<b>From a photo</b>: Claude picks only among the studio’s own options and lists what it cannot reproduce; the fabric-only path never leaves the browser.',
+      'Knows <b>Ankara</b>: bias binding instead of rib, more room in the body, and yardage stated against the standard 6-yard piece.',
+    ],
+  },
+  {
     id: 'esales', domain: 'it',
     tag: 'Retail · PHP',
     title: 'eSales Point of Sale',
@@ -128,39 +242,49 @@ const PROJECTS = [
 /* Where my work sits along the health-data path. own = I built it. */
 const PIPELINE = [
   { title: 'Collect', text: 'Getting data captured at the facility and community level.',
-    repos: [['bn-android', 'hispghana · Birth Notification app'], ['cpr-capture-plugin'], ['tb-ips-backend', 'hispghana · TB IPS']] },
-  { title: 'Store & sync', text: 'Running, configuring and syncing DHIS2 instances.',
-    repos: [['dhis2-server-tools'], ['dhis2-dev-docker-compose'], ['metadata-synchronization-blessed'], ['dhis2-metadata-series']] },
+    repos: [['Dataset_Builder', 'data entry forms', true], ['AFP-Notification---Django', 'AFP, IDSR & meningitis', true], ['bn-android', 'hispghana · Birth Notification app'], ['cpr-capture-plugin'], ['tb-ips-backend', 'hispghana · TB IPS']] },
+  { title: 'Store & sync', text: 'Running, configuring and syncing DHIS2, and moving data in from other systems.',
+    repos: [['sormas-connector', 'SORMAS → DHIS2', true], ['dhis2-server-tools'], ['dhis2-dev-docker-compose'], ['metadata-synchronization-blessed'], ['dhis2-metadata-series']] },
   { title: 'Check quality', text: 'Catching bad data before it reaches a decision.',
     repos: [['dhis2-analysis-docker', 'Compare page', true], ['hmis-dq-platform', 'WHO DQR on PySpark']] },
   { title: 'Analyse & model', text: 'Trends, spatial risk, forecasts and AI-written summaries.',
     repos: [['geoepi', null, true], ['Link-to-Dhis2-Data', null, true], ['dhis2-python-client']] },
   { title: 'Decide', text: 'Scorecards and decision tables that managers act on.',
-    repos: [['Holistic_Assessment', null, true], ['dhis2-analysis-docker', 'Measles microplan', true]] },
+    repos: [['Holistic_Assessment', null, true], ['AFP-Notification---Django', 'weekly epi bulletin & alerts', true], ['dhis2-analysis-docker', 'Measles microplan', true]] },
 ];
 
 const LANG_COLORS = {
   'JavaScript': '#f1e05a', 'TypeScript': '#3178c6', 'Python': '#3572A5', 'R': '#198CE7',
   'PHP': '#4F5D95', 'CSS': '#663399', 'HTML': '#e34c26', 'Jupyter Notebook': '#DA5B0B',
   'Shell': '#89e051', 'Dockerfile': '#384d54', 'Swift': '#F05138', 'Java': '#b07219', 'Hack': '#878787',
+  'Blade': '#f7523f', 'Go': '#00ADD8', 'Kotlin': '#A97BFF', 'PowerShell': '#012456', 'Go Template': '#00ADD8',
 };
 
 /* Snapshot used when the GitHub API is unreachable or rate-limited. */
 const SNAPSHOT = {
-  public_repos: 34,
+  public_repos: 44,
   repos: [
-    ['dhis2-analysis-docker', 'Jupyter Notebook', false, '2026-10-30', 'Read-only DHIS2 analysis workspace with GeoEpi integration.'],
-    ['geoepi', 'Jupyter Notebook', false, '2026-10-28', 'Spatial Disease Modeling with R (GHS).'],
-    ['Holistic_Assessment', 'JavaScript', false, '2026-09-19', 'GHS Holistic Assessment DHIS2 app.'],
+    ['wanzam-store', 'Python', false, '2026-12-20', 'Multivendor marketplace with Paystack Mobile Money and card payments.'],
+    ['DressMaker', 'JavaScript', false, '2026-12-19', 'Ayinke Fashion pattern studio: sewing patterns drafted from measurements.'],
+    ['Dataset_Builder', 'TypeScript', false, '2026-12-16', 'DHIS2 app for building data sets and entry forms like an Excel sheet.'],
+    ['sormas-connector', 'JavaScript', false, '2026-12-16', 'DHIS2 app that sends SORMAS case totals to DHIS2 / DHIMS2.'],
+    ['geoepi', 'Jupyter Notebook', false, '2026-12-11', 'Spatial Disease Modeling with R (GHS).'],
+    ['Web-App-Builder', 'Blade', false, '2026-12-05', 'Laravel dashboard for building Android apps, with a separate build server.'],
+    ['AFP-Notification---Django', 'Python', false, '2026-11-26', 'AFP 60-day follow-up, weekly IDSR and meningitis surveillance (Django).'],
+    ['RHD-e-Registry', 'Python', false, '2026-11-19', 'Letter routing and tracking for a Regional Health Directorate.'],
+    ['Holistic_Assessment', 'JavaScript', false, '2026-11-03', 'GHS Holistic Assessment DHIS2 app.'],
+    ['AFP-Notification---Laravel', 'PHP', false, '2026-11-03', 'AFP Watch Out surveillance app (Laravel 13).'],
     ['esales', 'PHP', false, '2026-09-14', 'PHP/MySQL point of sale.'],
     ['NakeeyatApp', 'TypeScript', false, '2026-09-14', 'Islamic learning app for children.'],
     ['Restuarant', 'JavaScript', false, '2026-09-12', 'Restaurant ordering with Mobile Money.'],
     ['Link-to-Dhis2-Data', 'TypeScript', false, '2026-09-11', 'DHIS2 AI Analytics.'],
-    ['hmis-dq-platform', null, true, '2026-10-09', 'HMIS data quality & early-warning platform: DHIS2 → S3 → PySpark → WHO DQR.'],
-    ['bn-android', null, true, '2026-09-02', 'Ghana Health Service Birth Notification companion Android app.'],
-    ['dhis2-server-tools', null, true, '2026-08-27', 'Tools to support installation and management of DHIS2.'],
+    ['Pharm', 'TypeScript', false, '2026-09-04', 'Pharmacy management: retail and wholesale on one stock, FEFO.'],
+    ['hmis-dq-platform', 'Python', true, '2026-11-03', 'HMIS data quality & early-warning platform: DHIS2 → S3 → PySpark → WHO DQR.'],
+    ['dhis2-dev-docker-compose', null, true, '2026-10-22', 'Docker Compose stack for running the development version of DHIS2.'],
+    ['bn-android', null, true, '2026-08-04', 'Ghana Health Service Birth Notification companion Android app.'],
+    ['dhis2-server-tools', null, true, '2026-08-21', 'Tools to support installation and management of DHIS2.'],
   ].map(([name, language, fork, d, description]) => ({ name, language, fork, pushed_at: d + 'T00:00:00Z', updated_at: d + 'T00:00:00Z', description, html_url: GH + name, stargazers_count: 0 })),
-  langs: { 'TypeScript': 1.4, 'JavaScript': 1.7, 'Python': .9, 'Jupyter Notebook': 2, 'PHP': .75, 'R': .1, 'CSS': .2, 'HTML': .1 },
+  langs: { 'JavaScript': 3.93, 'TypeScript': 3.44, 'Python': 2.3, 'PHP': 1.62, 'CSS': 1.08, 'Jupyter Notebook': 1, 'HTML': .67, 'Blade': .64, 'Go': .07, 'Shell': .06, 'Kotlin': .05, 'Java': .04 },
 };
 
 /* --------------------------------------------------------------- */
@@ -180,7 +304,7 @@ $('#themeToggle').addEventListener('click', () => {
 
 /* Rotating role ---------------------------------------------------- */
 (function typeRoles() {
-  const roles = ['health information systems engineer', 'DHIS2 app developer', 'spatial epidemiology analyst', 'data scientist', 'full-stack developer'];
+  const roles = ['health information systems engineer', 'DHIS2 app developer', 'disease surveillance developer', 'spatial epidemiology analyst', 'data scientist', 'full-stack developer'];
   const el = $('#role');
   if (reduced) return;
   let i = 0, j = roles[0].length, deleting = true;
@@ -275,7 +399,9 @@ function openCase(id) {
     <h4>The problem</h4><p>${esc(p.problem)}</p>
     <h4>What I built</h4><ul>${p.built.map(b => `<li>${b}</li>`).join('')}</ul>
     <h4>Stack</h4><div class="stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-    <div class="cta"><a class="btn primary" href="${GH + p.id}" target="_blank" rel="noopener">View repository ↗</a></div>`;
+    <div class="cta">${CONFIG.private.includes(p.id)
+      ? '<span class="muted small">Repository is private. Ask me for a walkthrough.</span>'
+      : `<a class="btn primary" href="${GH + p.id}" target="_blank" rel="noopener">View repository ↗</a>`}</div>`;
   dialog.showModal();
 }
 $('#caseClose').addEventListener('click', () => dialog.close());
@@ -285,7 +411,9 @@ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close();
 $('#pipeline').innerHTML = PIPELINE.map(s => `
   <li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
     <div class="repos">${s.repos.map(([n, note, own]) =>
-      `<a class="${own ? 'own' : ''}" href="${GH + n}" target="_blank" rel="noopener" title="${own ? 'Built by me' : 'Forked / studied'}">${own ? '● ' : '○ '}${esc(n)}${note ? ` · ${esc(note)}` : ''}</a>`).join('')}
+      CONFIG.private.includes(n)
+        ? `<span class="own" title="Built by me · private repository">● ${esc(n)}${note ? ` · ${esc(note)}` : ''}</span>`
+        : `<a class="${own ? 'own' : ''}" href="${GH + n}" target="_blank" rel="noopener" title="${own ? 'Built by me' : 'Forked / studied'}">${own ? '● ' : '○ '}${esc(n)}${note ? ` · ${esc(note)}` : ''}</a>`).join('')}
     </div></li>`).join('');
 $('#pipeline').insertAdjacentHTML('afterend', '<p class="legend" style="max-width:1200px;margin:14px auto 0">● built by me · ○ forked from the DHIS2 / HISP Ghana community</p>');
 
