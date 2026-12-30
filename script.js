@@ -1,10 +1,13 @@
-/* Page behaviour. Content lives in data.js, pictures in art.js, map shapes in ghana.js. */
+/* Page behaviour. Every page loads this file; each block runs only where its
+   elements exist. Content lives in data.js, pictures in art.js, map shapes in ghana.js. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const daysAgo = iso => Math.max(0, Math.floor((Date.now() - new Date(iso)) / 864e5));
 const ago = iso => { const d = daysAgo(iso); return d === 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? d + ' days ago' : d < 60 ? 'a month ago' : d < 365 ? Math.floor(d / 30) + ' months ago' : 'over a year ago'; };
+const on = (sel, fn) => { const el = $(sel); if (el) fn(el); };
+const page = id => 'project.html?id=' + encodeURIComponent(id);
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
 
 /* Theme and menu --------------------------------------------------- */
@@ -20,8 +23,17 @@ menuToggle.addEventListener('click', () => setMenu(!$('.nav').classList.contains
 $('#menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav').classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
 
+/* Colour choice ------------------------------------------------------ */
+const markPalette = () => $$('[data-palette]', $('.foot')).forEach(b => b.setAttribute('aria-pressed', b.dataset.palette === (document.documentElement.dataset.palette || 'sun')));
+$$('[data-palette]', $('.foot')).forEach(b => b.addEventListener('click', () => {
+  document.documentElement.dataset.palette = b.dataset.palette;
+  try { localStorage.setItem('palette', b.dataset.palette); } catch (e) {}
+  markPalette();
+}));
+markPalette();
+
 /* Hero map: each regional capital sends data to Accra --------------- */
-(function drawMap() {
+on('#map', () => {
   const [, , ax, ay] = GHANA.find(g => g[1] === 'Accra');
   const others = GHANA.filter(g => g[1] !== 'Accra');
   const route = ([, , x, y]) => { // arc bowed to the east
@@ -45,130 +57,180 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav').classList
   $('#map').addEventListener('pointerover', show);
   $('#map').addEventListener('click', show);
   $('#map').addEventListener('pointerleave', show);
-})();
+});
 
-/* Services ---------------------------------------------------------- */
-const SERVICES = [
-  ['DHIS2 apps and dashboards', 'Custom apps, dashboard plugins and data entry forms that run inside the DHIS2 you already have.', ['Holistic_Assessment', 'Dataset_Builder']],
-  ['Disease surveillance and patient follow-up', 'Case registers, follow-up clocks, line lists and SMS reminders, usable in the field with or without internet.', ['maternal-health-android', 'AFP-Notification---Django']],
-  ['Connecting health systems', 'Move totals between systems such as SORMAS and DHIS2 without retyping them or exposing patient details.', ['sormas-connector']],
-  ['Maps, forecasts and analysis', 'Disease maps, hotspots, forecasts and written summaries your team can produce again without a programmer.', ['geoepi', 'dhis2-analysis-docker', 'Link-to-Dhis2-Data']],
-  ['Shops, ordering and point of sale', 'Online stores, restaurants, pharmacies and retail counters, paid by Mobile Money, card or cash.', ['Restuarant', 'wanzam-store', 'Pharm', 'esales']],
-  ['Office systems and mobile apps', 'Letter tracking, approvals and records with a full audit trail, plus Android apps for staff or the public.', ['RHD-e-Registry', 'NakeeyatApp']],
-];
-$('#serviceList').innerHTML = SERVICES.map(([name, text, ids]) => `
+/* Services, packages, questions, reviews ------------------------------ */
+on('#serviceList', el => { el.innerHTML = SERVICES.map(s => `
   <article>
-    <h3>${esc(name)}</h3>
-    <div><p>${esc(text)}</p>
-    <p class="eg">Built so far: ${ids.map(id => `<a href="#work/${id}">${esc(byId[id].title)}</a>`).join(', ')}</p></div>
-    <a class="btn line" href="#contact" data-ask="${esc(name)}" aria-label="Ask about ${esc(name)}">Ask about this</a>
-  </article>`).join('');
+    <h3>${esc(s.name)}</h3>
+    <div><p>${esc(s.text)}</p>
+    <ul class="tags">${s.includes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p class="eg">Built so far: ${s.proof.map(id => `<a href="${page(id)}">${esc(byId[id].title)}</a>`).join(', ')}</p></div>
+    <a class="btn line" href="contact.html?need=${encodeURIComponent(s.name)}" aria-label="Ask about ${esc(s.name)}">Ask about this</a>
+  </article>`).join(''); });
+on('#planList', el => { el.innerHTML = PLANS.map(p => `
+  <article${p.lead ? ' class="lead"' : ''}>
+    <h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+    <p class="price">${esc(p.price || 'Quoted after we talk')}</p>
+    <ul>${p.includes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <a class="btn" href="contact.html?plan=${encodeURIComponent(p.name)}" aria-label="Ask about ${esc(p.name)}">Ask about this</a>
+  </article>`).join(''); });
+on('#faqList', el => { el.innerHTML = FAQ.map(([q, a], i) => `<details name="faq"${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join(''); });
+on('#reviewList', el => {
+  if (!REVIEWS.length) return;
+  $('#reviews').hidden = false;
+  el.innerHTML = REVIEWS.map(r => `<figure>${r.before ? `<div><b>At the start</b><p>${esc(r.before)}</p></div>` : ''}
+    <blockquote><p>${esc(r.quote)}</p><figcaption><b>${esc(r.name)}</b>${esc(r.role)}</figcaption></blockquote></figure>`).join('');
+});
+if (CONFIG.booking) $$('[data-book]').forEach(el => el.insertAdjacentHTML('beforeend', `<a class="btn line" href="${esc(CONFIG.booking)}" target="_blank" rel="noopener">Book a call</a>`));
 
-/* Work --------------------------------------------------------------- */
+/* Projects -------------------------------------------------------------- */
 const lead = Object.keys(ART).map(id => byId[id]);
 const rest = PROJECTS.filter(p => !ART[p.id]);
-$('#projects').innerHTML = lead.map(p => `
-  <article class="card" data-domain="${p.domain}">
-    <div class="art">${ART[p.id]}</div>
-    <div class="body">
-      <h3><a href="#work/${p.id}">${esc(p.title)}</a></h3>
-      <p class="kind">${esc(p.tag)}</p>
-      <p>${esc(p.blurb)}</p>
+const ORDER = [...lead, ...rest];
+// Background and text colour that continue each picture across the page.
+const TONE = { 'maternal-health-android': ['#ff5a3c', '#17123a'], 'Holistic_Assessment': ['#3a35e0', '#ffffff'], 'geoepi': ['#dcdaff', '#17123a'], 'Restuarant': ['#ffc52e', '#17123a'], 'wanzam-store': ['#17123a', '#ffffff'], 'DressMaker': ['#cfeee4', '#17123a'] };
+const tone = id => TONE[id] ? `style="--panel-bg:${TONE[id][0]};--panel-ink:${TONE[id][1]}"` : '';
+on('#projectCount', el => { el.textContent = PROJECTS.length; el.dataset.count = PROJECTS.length; });
+on('#stack', el => { // full-screen panels that slide over one another
+  const picks = ['maternal-health-android', 'Restuarant', 'Holistic_Assessment', 'geoepi'];
+  el.innerHTML = picks.map(id => byId[id]).map(p => `
+  <article class="panel" ${tone(p.id)}>
+    <div class="panel-in">
+      <div>
+        <h3>${esc(p.title)}</h3><p class="what">${esc(p.tag)}</p><p>${esc(p.blurb)}</p>
+        <p class="big"><b>${esc(p.metrics[0][0])}</b> ${esc(p.metrics[0][1])}</p>
+        <a class="btn" href="${page(p.id)}" aria-label="Read about ${esc(p.title)}">Read the project</a>
+      </div>
+      <div class="art">${ART[p.id]}</div>
     </div>
   </article>`).join('');
-$('#moreProjects').innerHTML = rest.map(p => `
-  <article data-domain="${p.domain}">
-    <h3><a href="#work/${p.id}">${esc(p.title)}</a></h3>
-    <p class="kind">${esc(p.tag)}</p>
+});
+on('#projects', el => {
+  el.innerHTML = lead.map(p => `
+  <article class="card" data-domain="${p.domain}">
+    <div class="art">${ART[p.id]}</div>
+    <div class="body"><h3><a href="${page(p.id)}">${esc(p.title)}</a></h3><p class="kind">${esc(p.tag)}</p><p>${esc(p.blurb)}</p></div>
   </article>`).join('');
-$$('.filters .chip').forEach(btn => btn.addEventListener('click', () => {
-  $$('.filters .chip').forEach(b => b.setAttribute('aria-pressed', b === btn));
-  const f = btn.dataset.filter;
-  $$('#work [data-domain]').forEach(c => { c.hidden = f !== 'all' && c.dataset.domain !== f; });
-}));
-
-/* Case studies: every one has its own link, #work/<id> --------------- */
-const dialog = $('#caseDialog');
-const ORDER = [...lead, ...rest];
-function openCase(p) {
-  const i = ORDER.indexOf(p), next = ORDER[(i + 1) % ORDER.length];
-  $('#caseBody').innerHTML = `
-    ${ART[p.id] ? `<div class="art">${ART[p.id]}</div>` : ''}
-    <div class="case">
-      <h2 id="caseTitle" tabindex="-1">${esc(p.title)}</h2>
-      <p class="kind">${esc(p.tag)}</p>
+  $('#moreProjects').innerHTML = rest.map(p => `
+  <article data-domain="${p.domain}"><h3><a href="${page(p.id)}">${esc(p.title)}</a></h3><p class="kind">${esc(p.tag)}</p></article>`).join('');
+  $$('.filters .chip').forEach(btn => btn.addEventListener('click', () => {
+    $$('.filters .chip').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    const f = btn.dataset.filter;
+    $$('#work [data-domain]').forEach(c => { c.hidden = f !== 'all' && c.dataset.domain !== f; });
+  }));
+});
+on('#caseBody', el => { // project.html?id=<id>
+  const p = byId[new URLSearchParams(location.search).get('id')];
+  if (!p) { el.innerHTML = '<section class="page-head field"><h1>Project not found</h1><p class="lede">The link may be old. <a href="work.html">See all projects</a>.</p></section>'; return; }
+  const next = ORDER[(ORDER.indexOf(p) + 1) % ORDER.length], hidden = CONFIG.private.includes(p.id);
+  document.title = p.title + ' | Baba Yahaya Mohammed';
+  el.innerHTML = `
+    <section class="case-head field" ${tone(p.id)}>
+      <div><a class="back" href="work.html">All projects</a><h1>${esc(p.title)}</h1><p class="what">${esc(p.tag)}</p><p class="lede">${esc(p.blurb)}</p></div>
+      ${ART[p.id] ? `<div class="art">${ART[p.id]}</div>` : ''}
+    </section>
+    <section class="section case">
       <div class="metric">${p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>
-      <h3>The problem</h3><p>${esc(p.problem)}</p>
-      <h3>What I built</h3><ul>${p.built.map(b => `<li>${b}</li>`).join('')}</ul>
-      <h3>Made with</h3><p>${p.stack.map(esc).join(', ')}</p>
-      <div class="cta">
-        <a class="btn solid" href="#contact" data-like="${esc(p.title)}">Ask for something like this</a>
-        ${CONFIG.private.includes(p.id) ? '' : `<a class="btn line" href="${GH + p.id}" target="_blank" rel="noopener">View the code</a>`}
-      </div>
-      ${CONFIG.private.includes(p.id) ? '<p class="fine">The code is private. Ask me for a walkthrough.</p>' : ''}
-      <a class="next" href="#work/${next.id}">Next: ${esc(next.title)}</a>
-    </div>`;
-  if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-  $('#caseTitle').focus({ preventScroll: true });
-}
-function route() {
-  const p = location.hash.startsWith('#work/') && byId[decodeURIComponent(location.hash.slice(6))];
-  if (p) openCase(p); else if (dialog.open) dialog.close();
-}
-addEventListener('hashchange', route);
-$('#caseClose').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-dialog.addEventListener('close', () => { if (location.hash.startsWith('#work/')) history.replaceState(null, '', '#work'); });
+      <div class="case-row"><h2>The problem</h2><p>${esc(p.problem)}</p></div>
+      <div class="case-row"><h2>What I built</h2><ul>${p.built.map(b => `<li>${b}</li>`).join('')}</ul></div>
+      <div class="case-row"><h2>Made with</h2><div><ul class="tags">${p.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="cta"><a class="btn solid" href="contact.html?like=${encodeURIComponent(p.id)}">Ask for something like this</a>
+        ${hidden ? '' : `<a class="btn line" href="${GH + p.id}" target="_blank" rel="noopener">View the code</a>`}</div>
+        ${hidden ? '<p class="fine">The code is private. Ask me for a walkthrough.</p>' : ''}</div></div>
+    </section>
+    <a class="next-up" href="${page(next.id)}"><span>Next project</span><b>${esc(next.title)}</b></a>`;
+});
+
+/* Process: cards travel sideways while the section is pinned ------------- */
+on('#stepList', track => {
+  track.innerHTML = STEPS.map((s, i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p><ul class="tags">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></li>`).join('');
+  const sec = $('#process'), wide = matchMedia('(min-width: 861px) and (min-height: 640px)');
+  let travel = 0;
+  const move = () => {
+    if (!travel) return;
+    const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / travel));
+    track.style.transform = `translateX(${-p * travel}px)`;
+  };
+  const measure = () => {
+    const pinned = wide.matches && !reduced;
+    sec.classList.toggle('pinned', pinned);
+    track.style.transform = '';
+    travel = pinned ? Math.max(0, track.scrollWidth - track.clientWidth) : 0;
+    sec.style.height = travel ? `calc(100svh + ${travel}px)` : '';
+    move();
+  };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', measure);
+  document.fonts.ready.then(measure);
+  measure();
+});
 
 /* Pipeline ------------------------------------------------------------ */
-$('#pipeline').innerHTML = PIPELINE.map(s => `
+on('#pipeline', el => { el.innerHTML = PIPELINE.map(s => `
   <li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
     ${s.repos.map(([n, note, own]) => own
-      ? `<a class="own" href="#work/${n}">${esc(byId[n].title)}</a>`
+      ? `<a class="own" href="${page(n)}">${esc(byId[n].title)}</a>`
       : `<a href="${GH + n}" target="_blank" rel="noopener">${esc(n)}${note ? ` (${esc(note)})` : ''}</a>`).join('')}
-  </li>`).join('');
+  </li>`).join(''); });
 
-/* Project brief --------------------------------------------------------- */
-$('#bType').innerHTML = [...SERVICES.map(s => s[0]), 'Something else'].map(n => `<option>${esc(n)}</option>`).join('');
-function briefText() {
-  const v = id => $(id).value.trim();
-  const who = [v('#bName'), v('#bOrg')].filter(Boolean).join(', ');
-  return [
-    `Hello Baba Yahaya,${who ? ` this is ${who}.` : ''}`,
-    `I need: ${v('#bType')}`,
-    v('#bWhen') && `When: ${v('#bWhen')}`,
-    v('#bText') && `\n${v('#bText')}`,
-  ].filter(Boolean).join('\n');
-}
-const actions = [];
-if (CONFIG.whatsapp) actions.push(['Send on WhatsApp', () => open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(briefText())}`, '_blank', 'noopener')]);
-if (CONFIG.email) actions.push(['Send by email', () => { location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Project: ' + $('#bType').value)}&body=${encodeURIComponent(briefText())}`; }]);
-actions.push(['Copy message', async () => {
+/* Project brief: turns the form into a message ------------------------- */
+on('#brief', form => {
+  $('#bTypes').innerHTML = [...SERVICES.map(s => s.name), 'Something else'].map(n => `<label><input type="checkbox" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('');
+  const tick = name => { const b = $$('#bTypes input').find(x => x.value === name); if (b) b.checked = true; };
+  const q = new URLSearchParams(location.search), like = byId[q.get('like')], plan = PLANS.find(p => p.name === q.get('plan'));
+  if (q.get('need')) tick(q.get('need'));
+  if (like) { tick(SERVICES.find(s => s.proof.includes(like.id))?.name); $('#bText').value = `Something like ${like.title}. `; }
+  if (plan) $('#bText').value = `I'm interested in "${plan.name}". `;
+  const text = () => {
+    const v = id => $(id).value.trim();
+    const who = [v('#bName'), v('#bOrg')].filter(Boolean).join(', '), needs = $$('#bTypes input:checked').map(x => x.value);
+    return [
+      `Hello Baba Yahaya,${who ? ` this is ${who}.` : ''}`,
+      needs.length && `I need help with: ${needs.join('; ')}`,
+      v('#bWhen') && `When: ${v('#bWhen')}`,
+      v('#bBudget') && `Budget: ${v('#bBudget')}`,
+      v('#bText') && `\n${v('#bText')}`,
+    ].filter(Boolean).join('\n');
+  };
   const say = m => { $('#briefStatus').textContent = m; };
-  try {
-    await navigator.clipboard.writeText(briefText());
-    say('Copied. Paste it into a message to me on X' + (CONFIG.email || CONFIG.whatsapp ? ', email or WhatsApp.' : ' (@Mohammedbabagh).'));
-  } catch (e) { say('Your browser blocked copying. Here is the message to select:\n\n' + briefText()); }
-}]);
-$('#briefActions').innerHTML = actions.map(([t], i) => `<button type="button" class="btn ${i ? 'line' : 'solid'}" data-act="${i}">${t}</button>`).join('') +
-  (CONFIG.whatsapp || CONFIG.email ? '' : '<a class="btn line" href="https://x.com/Mohammedbabagh" target="_blank" rel="noopener">Open X to send it</a>');
-$('#briefActions').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) actions[b.dataset.act][1](); });
-$('#brief').addEventListener('submit', e => e.preventDefault());
-document.addEventListener('click', e => { // "Ask about this" fills in the form
-  const a = e.target.closest('[data-ask],[data-like]');
-  if (!a) return;
-  if (a.dataset.ask) $('#bType').value = a.dataset.ask;
-  else {
-    const p = PROJECTS.find(x => x.title === a.dataset.like), s = SERVICES.find(x => x[2].includes(p.id));
-    $('#bType').value = s ? s[0] : 'Something else';
-    if (!$('#bText').value.trim()) $('#bText').value = `Something like ${p.title}. `;
-  }
+  const actions = [];
+  if (CONFIG.whatsapp) actions.push(['Send on WhatsApp', () => open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text())}`, '_blank', 'noopener')]);
+  if (CONFIG.email) actions.push(['Send by email', () => { location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(text())}`; }]);
+  actions.push(['Copy message', async () => {
+    try {
+      await navigator.clipboard.writeText(text());
+      say('Copied. Paste it into a message to me on X' + (CONFIG.email || CONFIG.whatsapp ? ', email or WhatsApp.' : ' (@Mohammedbabagh).'));
+    } catch (e) { say('Your browser blocked copying. Here is the message to select:\n\n' + text()); }
+  }]);
+  $('#briefActions').innerHTML = actions.map(([t], i) => `<button type="button" class="btn ${i ? 'line' : 'solid'}" data-act="${i}">${t}</button>`).join('') +
+    (CONFIG.whatsapp || CONFIG.email ? '' : '<a class="btn line" href="https://x.com/Mohammedbabagh" target="_blank" rel="noopener">Open X to send it</a>');
+  $('#briefActions').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) actions[b.dataset.act][1](); });
+  form.addEventListener('submit', e => e.preventDefault());
+  const link = (href, t) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a></li>`;
+  $('#contactLinks').insertAdjacentHTML('afterbegin',
+    (CONFIG.booking ? link(CONFIG.booking, 'Book a call') : '') + (CONFIG.email ? link('mailto:' + CONFIG.email, CONFIG.email) : '') + (CONFIG.linkedin ? link(CONFIG.linkedin, 'LinkedIn') : ''));
 });
-const link = (href, t) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a></li>`;
-$('#contactLinks').insertAdjacentHTML('afterbegin',
-  (CONFIG.email ? link('mailto:' + CONFIG.email, CONFIG.email) : '') + (CONFIG.linkedin ? link(CONFIG.linkedin, 'LinkedIn') : ''));
 $('#year').textContent = new Date().getFullYear();
+
+/* Sections rise and numbers count up as they come into view -------------- */
+if (!reduced && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target);
+    const to = +e.target.dataset.count;
+    if (!to) { e.target.classList.remove('wait'); return; }
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, Math.max(0, (t - t0) / 900));
+      e.target.textContent = Math.round(to * (1 - (1 - p) ** 3));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.section > h2, .head-row, .services article, .card, .rows article, .promises article, .plans article, .faq details, .portrait, .bio > *, .reviews figure, .case-row, .closing > *')
+    .forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); seen.observe(el); } });
+  $$('[data-count]').forEach(el => seen.observe(el));
+}
 
 /* Live GitHub data ------------------------------------------------------- */
 async function getJSON(url) {
@@ -218,10 +280,6 @@ function renderRepos() {
   more.hidden = list.length <= FIRST;
   more.textContent = showAll ? 'Show fewer' : `Show all ${list.length}`;
 }
-$('#moreRepos').addEventListener('click', () => { showAll = !showAll; renderRepos(); });
-$('#repoSearch').addEventListener('input', renderRepos);
-$('#repoLang').addEventListener('change', renderRepos);
-$('#showForks').addEventListener('change', renderRepos);
 
 function renderData(d) {
   ALL = d.repos.slice().sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
@@ -238,5 +296,10 @@ function renderData(d) {
   renderRepos();
 }
 
-route();
-loadGitHub().catch(() => ({ ...SNAPSHOT, live: false })).then(renderData);
+on('#repos', () => {
+  $('#moreRepos').addEventListener('click', () => { showAll = !showAll; renderRepos(); });
+  $('#repoSearch').addEventListener('input', renderRepos);
+  $('#repoLang').addEventListener('change', renderRepos);
+  $('#showForks').addEventListener('change', renderRepos);
+  loadGitHub().catch(() => ({ ...SNAPSHOT, live: false })).then(renderData);
+});

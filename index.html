@@ -6,15 +6,10 @@
   <title>Baba Yahaya Mohammed | Health data systems and business software, Accra</title>
   <meta name="description" content="Hire Baba Yahaya Mohammed to build DHIS2 apps, disease surveillance tools, health data maps, and shops or point-of-sale systems that take Mobile Money. Based in Accra, Ghana.">
   <link rel="canonical" href="https://bymwanzam.github.io/">
-  <meta name="theme-color" content="#ffc52e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17123a" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bymwanzam.github.io/">
-  <meta property="og:title" content="Baba Yahaya Mohammed builds the data systems health decisions run on">
-  <meta property="og:description" content="DHIS2 apps, disease surveillance, health data maps, and business software that takes Mobile Money. Accra, Ghana.">
+  <meta property="og:title" content="Baba Yahaya Mohammed | Health data systems and business software, Accra">
+  <meta property="og:description" content="Hire Baba Yahaya Mohammed to build DHIS2 apps, disease surveillance tools, health data maps, and shops or point-of-sale systems that take Mobile Money. Based in Accra, Ghana.">
   <meta property="og:image" content="https://bymwanzam.github.io/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffc52e'/><path d='M3 17h7l2-6 4 12 3-9 2 3h8' fill='none' stroke='%2317123a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { for (const k of ['theme', 'palette']) { const v = localStorage.getItem(k); if (v) document.documentElement.dataset[k] = v; } } catch (e) {}
+    document.documentElement.classList.add('js');
   </script>
   <script type="application/ld+json">
   {
@@ -38,23 +34,21 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
   <header class="nav" id="top">
-    <a class="brand" href="#top">
+    <a class="brand" href="index.html">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h7l2-6 4 12 3-9 2 3h8"/></svg>
       <span>Baba Yahaya</span>
     </a>
     <nav id="menu" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#promise">What to expect</a>
-      <a href="#about">About</a>
-      <a href="#code">Code</a>
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="index.html#process">Process</a>
+      <a href="about.html">About</a>
     </nav>
     <button class="icon-btn" id="themeToggle" aria-label="Switch between light and dark">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
     </button>
-    <a class="btn solid nav-cta" href="#contact">Start a project</a>
+    <a class="btn solid nav-cta" href="contact.html">Start a project</a>
     <button class="icon-btn" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2.4H3zM3 11h18v2.4H3zM3 16h18v2.4H3z"/></svg>
     </button>
@@ -62,27 +56,29 @@
 
   <main id="main">
     <section class="hero field">
+      <svg class="word" viewBox="0 0 1240 206" aria-hidden="true"><text x="-8" y="200" textLength="1256" lengthAdjust="spacingAndGlyphs">RELIABLE</text></svg>
       <div class="hero-in">
         <div class="hero-copy">
           <h1>I build the data systems health decisions run on.</h1>
-          <p class="lede">I'm Baba Yahaya Mohammed, a health information systems engineer in Accra. I build DHIS2 apps, disease surveillance tools and maps for health teams, and shops and point-of-sale systems that take Mobile Money.</p>
-          <div class="cta">
-            <a class="btn solid" href="#contact">Start a project</a>
-            <a class="btn line" href="#work">See the work</a>
-          </div>
+          <div class="cta" data-book><a class="btn solid" href="contact.html">Start a project</a><a class="btn line" href="#work">See the work</a></div>
         </div>
         <figure class="map">
           <svg id="map" viewBox="-14 -14 540 736" role="img" aria-label="Map of Ghana's 16 regions, with data travelling from each regional capital to Accra"></svg>
           <figcaption id="mapNote">Sixteen regions reporting to Accra</figcaption>
         </figure>
+        <div class="hero-side">
+          <p>I'm Baba Yahaya Mohammed, a health information systems engineer in Accra. I also build shops and point-of-sale systems that take Mobile Money.</p>
+          <dl><div><dt>Systems in use now</dt><dd data-count="3">3</dd></div><div><dt>Projects you can explore</dt><dd id="projectCount">15</dd></div></dl>
+          <p class="avail">Available for new projects</p>
+        </div>
       </div>
     </section>
 
     <section class="proof" aria-label="Systems in use">
       <p>In use now</p>
-      <a href="#work/Holistic_Assessment"><b>GHS Holistic Assessment</b>Scores regions and districts inside DHIS2</a>
-      <a href="#work/RHD-e-Registry"><b>RHD e-Registry</b>Routes official letters for a health directorate</a>
-      <a href="#work/maternal-health-android"><b>Maternal Health Risk Alert</b>Screens pregnancies, online or offline</a>
+      <a href="project.html?id=Holistic_Assessment"><b>GHS Holistic Assessment</b>Scores regions and districts inside DHIS2</a>
+      <a href="project.html?id=RHD-e-Registry"><b>RHD e-Registry</b>Routes official letters for a health directorate</a>
+      <a href="project.html?id=maternal-health-android"><b>Maternal Health Risk Alert</b>Screens pregnancies, online or offline</a>
     </section>
 
     <section id="services" class="section">
@@ -90,114 +86,61 @@
       <div class="services" id="serviceList"></div>
     </section>
 
-    <section id="work" class="section tint">
-      <div class="head-row">
-        <h2>Selected work</h2>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button class="chip" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" data-filter="health" aria-pressed="false">Health</button>
-          <button class="chip" data-filter="it" aria-pressed="false">Business and apps</button>
-        </div>
-      </div>
-      <div class="grid" id="projects"></div>
-      <div class="rows" id="moreProjects"></div>
-      <p class="fine">Pictures are illustrations, not screenshots. Open a project for the full story.</p>
-      <noscript><p>Project details need JavaScript. The code is on <a href="https://github.com/bymwanzam">GitHub</a>.</p></noscript>
+    <section id="work" class="work-head">
+      <div class="head-row"><h2>Recent work</h2><a class="btn line" href="work.html">See all projects</a></div>
     </section>
+    <div class="stack" id="stack"></div>
 
-    <section id="promise" class="section">
-      <h2>What you can expect</h2>
-      <div class="promises">
-        <article>
-          <h3>You test it before it counts</h3>
-          <p>The SORMAS Connector does a dry run and shows the current value beside the new one before it sends anything. The restaurant system has a payment simulator, so every approval and decline is tried without real money.</p>
-        </article>
-        <article>
-          <h3>It copes with bad internet</h3>
-          <p>The maternal health apps record a full antenatal visit offline and sync later. Nakeeyat carries the entire Qur'an and all its audio on the phone.</p>
-        </article>
-        <article>
-          <h3>Private data stays private</h3>
-          <p>Access tokens stay on the server. Patient details never leave it when only totals are needed. People see what their role allows, and nothing more.</p>
-        </article>
-        <article>
-          <h3>Every figure can be traced</h3>
-          <p>Letters carry an audit trail nobody can edit. Assessment pages show the build number behind each score. Stock only moves with a matching record.</p>
-        </article>
+    <section id="process" class="process deep">
+      <div class="pin">
+        <h2>From first talk to handover in four steps</h2>
+        <ol class="track" id="stepList"></ol>
       </div>
     </section>
 
-    <section id="ecosystem" class="section deep">
-      <h2>From the clinic to the decision table</h2>
-      <p class="intro">Health data passes through five stages, and I have built tools for each one. Solid links are my own projects. Outlined links are DHIS2 and HISP Ghana community projects I have forked to work with.</p>
-      <ol class="pipeline" id="pipeline"></ol>
-    </section>
-
-    <section id="about" class="section about">
+    <section class="section about">
+      <div class="portrait"><img src="https://avatars.githubusercontent.com/u/153008396?v=4" alt="Baba Yahaya Mohammed" width="460" height="460" loading="lazy"></div>
       <div class="bio">
-        <img id="avatar" src="https://avatars.githubusercontent.com/u/153008396?v=4" alt="Baba Yahaya Mohammed" width="120" height="120" loading="lazy" decoding="async">
-        <h2>One person who speaks both languages</h2>
-        <p>I work at Bigvalues IT Systems in Accra. My work sits between public health and software: I can talk through epi weeks and category options with a programme team, then write, deploy and secure the system myself.</p>
-        <p>I'm open to roles and projects in health information systems, DHIS2 implementation, data engineering and full-stack development.</p>
+        <h2>Hi, I'm Baba Yahaya. I speak both health and software.</h2>
+        <p>I work at Bigvalues IT Systems in Accra. I can talk through epi weeks and category options with a programme team, then write, deploy and secure the system myself.</p>
+        <p>You deal with the person who builds it, from the first conversation to the handover.</p>
+        <div><a class="btn line" href="about.html">More about me</a></div>
       </div>
-      <dl class="toolkit">
-        <div><dt>Health informatics</dt><dd>DHIS2 App Platform and Web API, dashboard plugins, datastore, WHO data quality review, HMIS scorecards, SORMAS, IDSR and AFP surveillance, ODK, KoboToolbox</dd></div>
-        <div><dt>Epidemiology and data science</dt><dd>R, QGIS, disease mapping, hotspot detection, forecasting, machine learning, Python, Jupyter, SQL, Power BI, Excel</dd></div>
-        <div><dt>Software</dt><dd>React, TypeScript, Next.js, Node, Prisma, Django, PHP, Laravel, MySQL, PostgreSQL, Capacitor for Android and iOS, AI features with Claude, OpenAI and Gemini</dd></div>
-        <div><dt>Hosting, security and payments</dt><dd>Docker, Ubuntu, nginx, TLS, role-based access, audit trails, Paystack, Mobile Money, SMS gateways</dd></div>
-      </dl>
     </section>
 
-    <section id="code" class="section tint">
-      <h2>Latest code</h2>
-      <p class="intro" id="codeSummary">Loading activity from GitHub…</p>
-      <div class="lang-bar" id="langBar" aria-hidden="true"></div>
-      <div class="lang-legend" id="langLegend"></div>
-      <div class="toolbar">
-        <input id="repoSearch" type="search" placeholder="Search repositories" aria-label="Search repositories">
-        <select id="repoLang" aria-label="Filter by language"><option value="">All languages</option></select>
-        <label class="toggle"><input type="checkbox" id="showForks"> Include forks</label>
-      </div>
-      <div class="repo-list" id="repos" aria-live="polite"></div>
-      <button class="btn line" id="moreRepos" hidden>Show all</button>
+    <section class="section tint" id="reviews" hidden>
+      <h2>What clients say</h2>
+      <div class="reviews" id="reviewList"></div>
     </section>
-
-    <section id="contact" class="section field contact">
-      <div>
-        <h2>Tell me what you need</h2>
-        <p class="lede">Fill in what you know. The page turns it into a message you can send me, and nothing is stored or sent until you choose.</p>
-        <ul class="direct" id="contactLinks">
-          <li><a href="https://x.com/Mohammedbabagh" target="_blank" rel="noopener">X: @Mohammedbabagh</a></li>
-          <li><a href="https://github.com/bymwanzam" target="_blank" rel="noopener">GitHub: bymwanzam</a></li>
-        </ul>
-      </div>
-      <form id="brief">
-        <div class="pair">
-          <label for="bName">Your name<input id="bName" autocomplete="name"></label>
-          <label for="bOrg">Organisation<input id="bOrg" autocomplete="organization"></label>
-        </div>
-        <div class="pair">
-          <label for="bType">I need<select id="bType"></select></label>
-          <label for="bWhen">When
-            <select id="bWhen"><option value="">Not sure yet</option><option>As soon as possible</option><option>In one to three months</option><option>Later this year</option></select>
-          </label>
-        </div>
-        <label for="bText">What should it do, and who will use it?<textarea id="bText" rows="5"></textarea></label>
-        <div class="cta" id="briefActions"></div>
-        <p class="status" id="briefStatus" role="status"></p>
-      </form>
+    <section class="section deep" id="plans">
+      <h2>Three ways to work together</h2>
+      <div class="plans" id="planList"></div>
+    </section>
+    <section class="section faq" id="faq">
+      <div><h2>Questions people ask</h2><p class="intro">Not answered here?</p><a class="btn line" href="contact.html">Ask me</a></div>
+      <div id="faqList"></div>
+    </section>
+    <section class="closing field">
+      <h2>Tell me what you need built.</h2>
+      <p class="lede">A few lines are enough to start. I'll come back with questions, then a plan.</p>
+      <div class="cta" data-book><a class="btn solid" href="contact.html">Start a project</a></div>
     </section>
   </main>
 
   <footer class="foot">
-    <span>© <span id="year">2026</span> Baba Yahaya Mohammed, Accra</span>
-    <span>Map boundaries © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via geoBoundaries</span>
+    <nav aria-label="Footer">
+      <a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://github.com/bymwanzam" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/Mohammedbabagh" target="_blank" rel="noopener">X</a>
+    </nav>
+    <div class="palette" role="group" aria-label="Page colours">
+      <span>Colours</span>
+      <button data-palette="sun" aria-label="Yellow and blue"></button>
+      <button data-palette="mint" aria-label="Mint and green"></button>
+      <button data-palette="rose" aria-label="Pink and crimson"></button>
+    </div>
+    <p>© <span id="year">2026</span> Baba Yahaya Mohammed, Accra</p>
+    <p>Map boundaries © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via geoBoundaries</p>
   </footer>
-
-  <dialog id="caseDialog" aria-labelledby="caseTitle">
-    <button class="icon-btn close" id="caseClose" aria-label="Close">✕</button>
-    <div id="caseBody"></div>
-  </dialog>
 
   <script src="data.js"></script>
   <script src="ghana.js"></script>

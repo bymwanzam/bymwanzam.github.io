@@ -6,6 +6,7 @@ const CONFIG = {
   email: '',       // e.g. 'you@example.com', adds an Email button to Contact when set
   whatsapp: '',    // full number with country code, digits only, e.g. '233200000000', adds a WhatsApp button when set
   linkedin: '',    // e.g. 'https://www.linkedin.com/in/your-handle', adds a LinkedIn button when set
+  booking: '',     // e.g. a Calendly or Google Calendar booking page, adds a "Book a call" button when set
   // Never shown in the live feed, even with "Include forks" ticked.
   exclude: ['hackingtool', 'Ravana', 'ALHacking', 'SniperPhish', 'copilot', 'bymwanzam', 'bymwanzam.github.io'],
   // Case studies whose repository is no longer public: shown without a repository link.
@@ -254,6 +255,50 @@ const PROJECTS = [
       'A <b>safe upgrade script</b> that adds missing tables and columns without wiping live data.',
     ],
   },
+];
+
+/* What I offer. The last list names projects that prove it. */
+const SERVICES = [
+  { name: 'DHIS2 apps and dashboards', text: 'Custom apps, dashboard plugins and data entry forms that run inside the DHIS2 you already have.',
+    includes: ['Custom apps', 'Dashboard plugins', 'Data entry forms', 'User roles'], proof: ['Holistic_Assessment', 'Dataset_Builder'] },
+  { name: 'Disease surveillance and patient follow-up', text: 'Case registers, follow-up clocks, line lists and SMS reminders, usable in the field with or without internet.',
+    includes: ['Case registers', 'Follow-up alerts', 'SMS reminders', 'Weekly bulletins'], proof: ['maternal-health-android', 'AFP-Notification---Django'] },
+  { name: 'Connecting health systems', text: 'Move totals between systems such as SORMAS and DHIS2 without retyping them or exposing patient details.',
+    includes: ['SORMAS to DHIS2', 'Place and disease mapping', 'Dry runs'], proof: ['sormas-connector'] },
+  { name: 'Maps, forecasts and analysis', text: 'Disease maps, hotspots, forecasts and written summaries your team can produce again without a programmer.',
+    includes: ['Disease maps', 'Hotspots', 'Forecasts', 'AI-written summaries'], proof: ['geoepi', 'dhis2-analysis-docker', 'Link-to-Dhis2-Data'] },
+  { name: 'Shops, ordering and point of sale', text: 'Online stores, restaurants, pharmacies and retail counters, paid by Mobile Money, card or cash.',
+    includes: ['Mobile Money', 'Stock control', 'Staff roles', 'Receipts and reports'], proof: ['Restuarant', 'wanzam-store', 'Pharm', 'esales'] },
+  { name: 'Office systems and mobile apps', text: 'Letter tracking, approvals and records with a full audit trail, plus Android apps for staff or the public.',
+    includes: ['Letter tracking', 'Audit trails', 'Android apps', 'Offline use'], proof: ['RHD-e-Registry', 'NakeeyatApp'] },
+];
+
+/* How a project runs. */
+const STEPS = [
+  { name: 'Talk', text: 'You tell me the problem, who will use the system and what they use today. I ask questions until I can explain it back to you.', tags: ['Your goals', 'Your users', 'What exists now'] },
+  { name: 'Plan and quote', text: 'You get the screens, the data and the steps in writing, with a price and a timeline to agree before any building starts.', tags: ['Scope', 'Price', 'Timeline'] },
+  { name: 'Build and test', text: 'You try working versions with test data as they are built, so changes happen early, when they are cheap.', tags: ['Working versions', 'Test data', 'Your feedback'] },
+  { name: 'Launch and hand over', text: 'I put it on your server or hosting, show your team how to use it, and leave clear notes for whoever runs it next.', tags: ['Set-up', 'Training', 'Documentation'] },
+];
+
+/* Ways to work together. Put a price such as 'From GHS 5,000' in price; empty shows "Quoted after we talk". */
+const PLANS = [
+  { name: 'One tool', price: '', text: 'For a team with one clear problem to fix.', includes: ['One app, form, plugin or report', 'Runs with what you already have', 'Set-up and a walkthrough'] },
+  { name: 'A full system', price: '', text: 'For an organisation replacing paper or spreadsheets.', includes: ['Several user roles and dashboards', 'SMS, Mobile Money or DHIS2 connections', 'Hosting set-up and security', 'Staff training and documentation'], lead: true },
+  { name: 'Support and improvement', price: '', text: 'For a system that already exists, mine or not.', includes: ['Fixes and new features', 'Server, backup and security checks', 'Data quality and reporting help'] },
+];
+
+/* Client reviews. The section stays hidden until you add one, with the client's permission:
+   { name: 'Full name', role: 'Job, organisation', before: 'What they said at the start (optional)', quote: 'What they say now' } */
+const REVIEWS = [];
+
+const FAQ = [
+  ['How much will it cost?', 'It depends on how many people use it, what it connects to and what already exists. After we talk, you get a written quote to agree before any work starts.'],
+  ['How long does a project take?', 'A single form or report is much quicker than a full system. The timeline comes with the quote, and you see working versions along the way.'],
+  ['Will it work where the internet is poor?', 'It can. The maternal health apps record full antenatal visits offline and sync later, and Nakeeyat runs with no connection at all. Tell me early, because offline use shapes the whole design.'],
+  ['Can you work with our existing DHIS2?', 'Yes. My DHIS2 apps install into the server you already run and use its accounts and permissions, so your staff keep one login.'],
+  ['How do you protect patient data?', 'Only what is needed gets moved or shown. The SORMAS Connector, for example, sends totals and never names. Passwords and access tokens stay on the server, and roles limit what each person sees.'],
+  ['Can customers pay with Mobile Money?', 'Yes. The restaurant and marketplace systems take MTN MoMo, Telecel Cash and AirtelTigo Money through Paystack, along with cards and cash.'],
 ];
 
 /* Where my work sits along the health-data path. own = I built it. */

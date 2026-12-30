@@ -37,7 +37,7 @@ const ART = (() => {
   /* Choropleth with a month slider, drawn from the real region shapes */
   const heat = [S, L, R, C, S, C, L, R, S, C, R, L, S, C, L, R];
   const geo = svg('#dcdaff', `
-    <g transform="translate(118 -34) scale(.42)"><g transform="translate(16 18)">${GHANA.map(g => `<path d="${g[4]}" fill="${I}"/>`).join('')}</g>
+    <g transform="translate(132 8) scale(.275)"><g transform="translate(16 18)">${GHANA.map(g => `<path d="${g[4]}" fill="${I}"/>`).join('')}</g>
     ${GHANA.map((g, i) => `<path d="${g[4]}" fill="${heat[i]}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`).join('')}</g>
     ${rect(40, 210, 320, 36, I, 18)}<path d="M58 219l14 9-14 9z" fill="${S}"/>
     ${line('M88 228h250', '#5d56a0', 4)}${line('M88 228h142', S, 4)}${circ(230, 228, 8, W)}`);
@@ -45,7 +45,7 @@ const ART = (() => {
   /* Table seen from above: plate, QR card, phone */
   const qr = [0, 1, 2, 4, 6, 7, 9, 12, 13, 15, 18, 19, 20, 22, 24];
   const restaurant = svg(S, `
-    ${circ(178, 146, 128, '#e39a10')}${circ(170, 134, 128, W)}
+    ${circ(178, 142, 114, '#e39a10')}${circ(170, 130, 114, W)}
     ${circ(148, 142, 74, L)}${circ(142, 134, 74, C)}${circ(142, 134, 54, W)}
     <path d="M104 138a38 34 0 0 1 76-8c4 26-18 42-40 40-20-2-36-12-36-32z" fill="${R}"/>
     ${[[126, 122], [150, 116], [160, 140], [134, 148], [148, 134]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="${S}" transform="rotate(${x} ${x} ${y})"/>`).join('')}
