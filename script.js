@@ -85,15 +85,21 @@ on('#reviewList', el => {
 if (CONFIG.booking) $$('[data-book]').forEach(el => el.insertAdjacentHTML('beforeend', `<a class="btn line" href="${esc(CONFIG.booking)}" target="_blank" rel="noopener">Book a call</a>`));
 
 /* Projects -------------------------------------------------------------- */
-const lead = Object.keys(ART).map(id => byId[id]);
-const rest = PROJECTS.filter(p => !ART[p.id]);
+// A screenshot in its frame; `sizes` tells the browser how wide it will be drawn.
+const shot = ([file, alt], sizes, lazy = true) => `<img class="shot" src="shots/${file}.webp" srcset="shots/${file}-s.webp 720w, shots/${file}.webp 1440w" sizes="${sizes}" width="1440" height="900" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+const lead = Object.keys(SHOTS).map(id => byId[id]);
+const rest = PROJECTS.filter(p => !SHOTS[p.id]);
 const ORDER = [...lead, ...rest];
-// Background and text colour that continue each picture across the page.
-const TONE = { 'maternal-health-android': ['#ff5a3c', '#17123a'], 'Holistic_Assessment': ['#3a35e0', '#ffffff'], 'geoepi': ['#dcdaff', '#17123a'], 'Restuarant': ['#ffc52e', '#17123a'], 'wanzam-store': ['#17123a', '#ffffff'], 'DressMaker': ['#cfeee4', '#17123a'] };
+// Background and text colour behind each project's screenshot.
+const TONE = {
+  'maternal-health-android': ['#ff5a3c', '#17123a'], 'RHD-e-Registry': ['#3a35e0', '#ffffff'], 'geoepi': ['#dcdaff', '#17123a'],
+  'AFP-Notification---Django': ['#cfeee4', '#17123a'], 'Restuarant': ['#ffc52e', '#17123a'], 'wanzam-store': ['#17123a', '#ffffff'],
+  'DressMaker': ['#cfeee4', '#17123a'], 'Pharm': ['#dcdaff', '#17123a'], 'NakeeyatApp': ['#ffc52e', '#17123a'],
+};
 const tone = id => TONE[id] ? `style="--panel-bg:${TONE[id][0]};--panel-ink:${TONE[id][1]}"` : '';
 on('#projectCount', el => { el.textContent = PROJECTS.length; el.dataset.count = PROJECTS.length; });
 on('#stack', el => { // full-screen panels that slide over one another
-  const picks = ['maternal-health-android', 'Restuarant', 'Holistic_Assessment', 'geoepi'];
+  const picks = ['maternal-health-android', 'Restuarant', 'RHD-e-Registry', 'geoepi'];
   el.innerHTML = picks.map(id => byId[id]).map(p => `
   <article class="panel" ${tone(p.id)}>
     <div class="panel-in">
@@ -102,14 +108,14 @@ on('#stack', el => { // full-screen panels that slide over one another
         <p class="big"><b>${esc(p.metrics[0][0])}</b> ${esc(p.metrics[0][1])}</p>
         <a class="btn" href="${page(p.id)}" aria-label="Read about ${esc(p.title)}">Read the project</a>
       </div>
-      <div class="art">${ART[p.id]}</div>
+      <div class="art">${shot(SHOTS[p.id][0], '(max-width: 860px) 100vw, 740px')}<p class="note">Real screen, demo data</p></div>
     </div>
   </article>`).join('');
 });
 on('#projects', el => {
   el.innerHTML = lead.map(p => `
   <article class="card" data-domain="${p.domain}">
-    <div class="art">${ART[p.id]}</div>
+    <div class="art" ${tone(p.id)}>${shot(SHOTS[p.id][0], '(max-width: 860px) 100vw, 600px')}</div>
     <div class="body"><h3><a href="${page(p.id)}">${esc(p.title)}</a></h3><p class="kind">${esc(p.tag)}</p><p>${esc(p.blurb)}</p></div>
   </article>`).join('');
   $('#moreProjects').innerHTML = rest.map(p => `
@@ -124,16 +130,18 @@ on('#caseBody', el => { // project.html?id=<id>
   const p = byId[new URLSearchParams(location.search).get('id')];
   if (!p) { el.innerHTML = '<section class="page-head field"><h1>Project not found</h1><p class="lede">The link may be old. <a href="work.html">See all projects</a>.</p></section>'; return; }
   const next = ORDER[(ORDER.indexOf(p) + 1) % ORDER.length], hidden = CONFIG.private.includes(p.id);
+  const pics = SHOTS[p.id] || [], full = (s, sizes, lazy) => `<a href="shots/${s[0]}.webp" target="_blank" rel="noopener">${shot(s, sizes, lazy)}</a>`;
   document.title = p.title + ' | Baba Yahaya Mohammed';
   el.innerHTML = `
     <section class="case-head field" ${tone(p.id)}>
       <div><a class="back" href="work.html">All projects</a><h1>${esc(p.title)}</h1><p class="what">${esc(p.tag)}</p><p class="lede">${esc(p.blurb)}</p></div>
-      ${ART[p.id] ? `<div class="art">${ART[p.id]}</div>` : ''}
+      ${pics.length ? `<div class="art">${full(pics[0], '(max-width: 900px) 100vw, 600px', false)}<p class="note">Real screen, demo data. Select it to see it full size.</p></div>` : ''}
     </section>
     <section class="section case">
       <div class="metric">${p.metrics.map(([v, l]) => `<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>
       <div class="case-row"><h2>The problem</h2><p>${esc(p.problem)}</p></div>
       <div class="case-row"><h2>What I built</h2><ul>${p.built.map(b => `<li>${b}</li>`).join('')}</ul></div>
+      ${pics.length > 1 ? `<div class="case-shots">${pics.slice(1).map(s => `<figure>${full(s, '(max-width: 760px) 100vw, 600px')}<figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>` : ''}
       <div class="case-row"><h2>Made with</h2><div><ul class="tags">${p.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         <div class="cta"><a class="btn solid" href="contact.html?like=${encodeURIComponent(p.id)}">Ask for something like this</a>
         ${hidden ? '' : `<a class="btn line" href="${GH + p.id}" target="_blank" rel="noopener">View the code</a>`}</div>

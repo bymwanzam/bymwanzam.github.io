@@ -135,10 +135,11 @@ a { color: var(--link); text-underline-offset: .18em; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--panel); border-radius: 12px; overflow: hidden; }
-.art { overflow: hidden; }
-.art svg { width: 100%; aspect-ratio: 400 / 260; font-family: "Instrument Sans", system-ui, sans-serif; }
-.card .art svg { transition: transform .35s ease; }
-.card:hover .art svg { transform: scale(1.04); }
+.card .art { overflow: hidden; }
+.shot { display: block; width: 100%; height: auto; border-radius: 10px; }
+.card .art { background: var(--panel-bg); padding: 28px 28px 0; }
+.card .shot { border-radius: 10px 10px 0 0; transition: transform .35s ease; }
+.card:hover .shot { transform: translateY(6px); }
 .card .body { padding: 22px 24px 28px; }
 .card .kind { margin: 6px 0 12px; }
 .card h3 a, .rows h3 a { color: inherit; text-decoration: none; }
@@ -313,7 +314,9 @@ details p { padding-bottom: 24px; }
 
 /* Project page */
 .case-head { background: var(--panel-bg, var(--field)); color: var(--panel-ink, var(--on-field)); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 5vw, 72px) max(var(--gutter), calc((100vw - 1240px) / 2)); }
-.case-head .art { border-radius: 14px; }
+.case-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 28px; padding: 36px 0; border-top: 1px solid var(--rule); }
+.case-shots figure { margin: 0; } .case-shots .shot { border: 1px solid var(--rule); } .case-shots figcaption { margin-top: 10px; }
+.art .note { margin: 10px 0 0; font-size: .95rem; }
 .case-head h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
 .back { display: inline-block; padding: 8px 0; margin-bottom: 14px; color: inherit; font-weight: 600; }
 .metric { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 40px; margin-bottom: 24px; }
