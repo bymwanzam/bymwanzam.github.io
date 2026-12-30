@@ -32,20 +32,20 @@ $$('[data-palette]', $('.foot')).forEach(b => b.addEventListener('click', () => 
 }));
 markPalette();
 
-/* Hero map: each regional capital sends data to Accra --------------- */
+/* Hero map: lines run from Bolgatanga to every other capital -- */
 on('#map', () => {
-  const [, , ax, ay] = GHANA.find(g => g[1] === 'Accra');
-  const others = GHANA.filter(g => g[1] !== 'Accra');
+  const [, , ax, ay] = GHANA.find(g => g[1] === 'Bolgatanga');
+  const others = GHANA.filter(g => g[1] !== 'Bolgatanga');
   const route = ([, , x, y]) => { // arc bowed to the east
-    const mx = (x + ax) / 2 + (ay - y) * .16, my = (y + ay) / 2 - Math.abs(ax - x) * .12;
-    return `M${x} ${y}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ax} ${ay}`;
+    const mx = (x + ax) / 2 + (y - ay) * .14, my = (y + ay) / 2 - Math.abs(ax - x) * .12;
+    return `M${ax} ${ay}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}`;
   };
   $('#map').innerHTML = `
     <g class="shadow" transform="translate(12 14)">${GHANA.map(g => `<path d="${g[4]}"/>`).join('')}</g>
     <g class="regions">${GHANA.map((g, i) => `<path class="t${i % 3}" data-i="${i}" d="${g[4]}"/>`).join('')}</g>
     <g class="routes">${others.map(g => `<path d="${route(g)}"/>`).join('')}</g>
     <g class="towns">${others.map(g => `<circle cx="${g[2]}" cy="${g[3]}" r="4.5"/>`).join('')}</g>
-    ${reduced ? '' : `<g class="packets">${others.map((g, i) => `<circle r="6"><animateMotion dur="${(3 + (ay - g[3]) / 220).toFixed(1)}s" begin="${(-i * .9).toFixed(1)}s" repeatCount="indefinite" path="${route(g)}"/></circle>`).join('')}</g>`}
+    ${reduced ? '' : `<g class="packets">${others.map((g, i) => `<circle r="6"><animateMotion dur="${(3 + Math.abs(ay - g[3]) / 220).toFixed(1)}s" begin="${(-i * .9).toFixed(1)}s" repeatCount="indefinite" path="${route(g)}"/></circle>`).join('')}</g>`}
     <g class="hub"><circle cx="${ax}" cy="${ay}" r="15"/><circle cx="${ax}" cy="${ay}" r="7"/></g>`;
   const note = $('#mapNote'), idle = note.textContent;
   const show = e => {
